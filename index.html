@@ -292,6 +292,14 @@
   .howto li{padding:7px 0;border-bottom:1px solid var(--line-soft)}
   .howto li:last-child{border-bottom:none}
   .howto b{color:var(--ink);font-weight:600}
+  .rec-wrap{overflow-x:auto}
+  /* Recommended parts: stacked cards so all columns read in the narrow Build it panel */
+  .rec-table thead{display:none}
+  .rec-table,.rec-table tbody,.rec-table tr,.rec-table td{display:block;width:100%}
+  .rec-table tr{padding:8px 0;border-bottom:1px solid var(--line-soft)}
+  .rec-table td{border-bottom:none;padding:2px 0;overflow-wrap:anywhere}
+  .rec-table td::before{content:attr(data-label);display:inline-block;min-width:78px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);vertical-align:top}
+  .rec-table a{color:var(--gold)}
   .joint-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
   .joint-table th,.joint-table td{text-align:left;padding:7px 6px 7px 0;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.5}
   .joint-table th{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600}
@@ -623,15 +631,61 @@
       </details>
       <p class="build-p">Bounding boxes are the sheet’s own callouts (front / side / detail panels). Arm-interior parts are <strong>design extrapolation</strong> per the sheet header, and anything not readable stays <strong>PROPOSAL</strong> — both are flagged on every row of the 240-step list and in the inspector, never passed off as sheet values.</p>
 
+      <h3 class="build-h" id="recommendedParts">Recommended build parts</h3>
+      <p class="build-p">Recommended parts chosen to fit the sheet’s envelopes; the sheet itself doesn’t specify them.</p>
+      <p class="build-p">The primary hip actuator suits walking and posing, not running or jumping.</p>
+      <div class="rec-wrap"><table class="joint-table rec-table">
+        <thead><tr><th>Subsystem</th><th>Part</th><th>Supplier</th><th>Material</th><th>Qty</th></tr></thead>
+        <tbody>
+        <tr><td data-label="Subsystem">Hip actuators (6 DOF: pitch/roll/yaw x2)</td><td data-label="Part">CubeMars AK80-6 KV100 (with driver)</td><td data-label="Supplier"><a href="https://www.cubemars.com/product/ak80-6-kv100-robotic-actuator.html" target="_blank" rel="noopener noreferrer">CubeMars</a></td><td data-label="Material">Aluminium housing, BLDC + 6:1 planetary</td><td data-label="Qty">6</td></tr>
+        <tr><td data-label="Subsystem">Hip bearings</td><td data-label="Part">THK RB 5013 (50 x 80 x 13 mm) <span class="open-tag">Pending supplier quote</span></td><td data-label="Supplier"><a href="https://www.thk.com/jp/en/products/cross_roller_ring/cross_roller_ring/rb/rb/" target="_blank" rel="noopener noreferrer">THK</a></td><td data-label="Material">Bearing steel</td><td data-label="Qty">6</td></tr>
+        <tr><td data-label="Subsystem">Hip structure</td><td data-label="Part">CNC-machined 7075-T6 aluminium parts (hip_joint, thigh_frame, brackets)</td><td data-label="Supplier"><a href="https://www.xometry.com/capabilities/cnc-machining-service/" target="_blank" rel="noopener noreferrer">Xometry (CNC service)</a></td><td data-label="Material">Aluminium 7075-T6</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Knee actuators (2 DOF)</td><td data-label="Part">CubeMars AK80-6 KV100</td><td data-label="Supplier"><a href="https://www.cubemars.com/product/ak80-6-kv100-robotic-actuator.html" target="_blank" rel="noopener noreferrer">CubeMars</a></td><td data-label="Material">Aluminium housing</td><td data-label="Qty">2</td></tr>
+        <tr><td data-label="Subsystem">Knee bearings</td><td data-label="Part">SKF 7204 BEP pair per knee</td><td data-label="Supplier"><a href="https://maedlernorthamerica.com/partshop/skf-angular-contact-ball-bearing-7204-bep-single-row-inner-diameter-20mm-outer-diameter-47mm-width-14mm-pn-64771013/" target="_blank" rel="noopener noreferrer">SKF (Maedler North America)</a></td><td data-label="Material">Bearing steel</td><td data-label="Qty">4</td></tr>
+        <tr><td data-label="Subsystem">Ankle actuators (4 DOF: pitch/roll x2)</td><td data-label="Part">CubeMars AK45-10 KV75</td><td data-label="Supplier"><a href="https://www.cubemars.com/product/AK45-10-robotic-actuatuor.html" target="_blank" rel="noopener noreferrer">CubeMars</a></td><td data-label="Material">Aluminium housing, 10:1 planetary</td><td data-label="Qty">4</td></tr>
+        <tr><td data-label="Subsystem">Waist actuators (3 DOF)</td><td data-label="Part">CubeMars AK70-10 KV100</td><td data-label="Supplier"><a href="https://www.cubemars.com/product/ak70-10-kv100-robotic-actuator.html" target="_blank" rel="noopener noreferrer">CubeMars</a></td><td data-label="Material">Aluminium housing, 10:1 planetary</td><td data-label="Qty">3</td></tr>
+        <tr><td data-label="Subsystem">Neck actuators (3 DOF)</td><td data-label="Part">CubeMars AK45-10 KV75</td><td data-label="Supplier"><a href="https://www.cubemars.com/product/AK45-10-robotic-actuatuor.html" target="_blank" rel="noopener noreferrer">CubeMars</a></td><td data-label="Material">Aluminium housing</td><td data-label="Qty">3</td></tr>
+        <tr><td data-label="Subsystem">Shoulder actuators (6 DOF)</td><td data-label="Part">CubeMars AK60-6 V1.1 KV140</td><td data-label="Supplier"><a href="https://www.cubemars.com/product/ak60-6-v1-1-kv140-robotic-actuator.html" target="_blank" rel="noopener noreferrer">CubeMars</a></td><td data-label="Material">Aluminium housing</td><td data-label="Qty">6</td></tr>
+        <tr><td data-label="Subsystem">Elbow actuators (2 DOF)</td><td data-label="Part">CubeMars AK45-10 KV75</td><td data-label="Supplier"><a href="https://www.cubemars.com/product/AK45-10-robotic-actuatuor.html" target="_blank" rel="noopener noreferrer">CubeMars</a></td><td data-label="Material">Aluminium housing</td><td data-label="Qty">2</td></tr>
+        <tr><td data-label="Subsystem">Wrist actuators (6 DOF)</td><td data-label="Part">Waveshare ST3215 (30 kg.cm @12 V)</td><td data-label="Supplier"><a href="https://www.waveshare.com/st3215-servo.htm" target="_blank" rel="noopener noreferrer">Waveshare / Feetech</a></td><td data-label="Material">Metal gear, nylon-fibreglass case</td><td data-label="Qty">6</td></tr>
+        <tr><td data-label="Subsystem">Finger actuators</td><td data-label="Part">DYNAMIXEL XL330-M288-T</td><td data-label="Supplier"><a href="https://robotis.us/products/dynamixel-xl330-m288-t" target="_blank" rel="noopener noreferrer">ROBOTIS</a></td><td data-label="Material">Plastic gear case</td><td data-label="Qty">12</td></tr>
+        <tr><td data-label="Subsystem">Joint bearings (ankle, arm, wrist, waist, neck)</td><td data-label="Part">SKF 7204 BEP or smaller deep-groove bearings</td><td data-label="Supplier"><a href="https://maedlernorthamerica.com/partshop/skf-angular-contact-ball-bearing-7204-bep-single-row-inner-diameter-20mm-outer-diameter-47mm-width-14mm-pn-64771013/" target="_blank" rel="noopener noreferrer">SKF (Maedler North America)</a></td><td data-label="Material">Bearing steel</td><td data-label="Qty">20</td></tr>
+        <tr><td data-label="Subsystem">Frame / struts</td><td data-label="Part">CNC 7075-T6 frames, struts, brackets (thigh_frame, forearm_frame, upper_arm_frame, calf struts)</td><td data-label="Supplier"><a href="https://www.xometry.com/capabilities/cnc-machining-service/" target="_blank" rel="noopener noreferrer">Xometry (CNC service)</a></td><td data-label="Material">Aluminium 7075-T6</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Frame / struts</td><td data-label="Part">MJF PA12 nylon printed brackets/covers</td><td data-label="Supplier"><a href="https://jlc3dp.com/3d-printing/multi-jet-fusion" target="_blank" rel="noopener noreferrer">JLC3DP (MJF service)</a></td><td data-label="Material">PA12 nylon</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Frame / struts</td><td data-label="Part">SLM 316L stainless printed joint inserts/brackets</td><td data-label="Supplier"><a href="https://jlc3dp.com/3d-printing/selective-laser-melting" target="_blank" rel="noopener noreferrer">JLC3DP (SLM service)</a></td><td data-label="Material">316L stainless steel</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Shell and chrome finish</td><td data-label="Part">Plating-grade ABS shells, decorative chrome plated (etch -&gt; electroless Ni -&gt; copper -&gt; nickel -&gt; chrome)</td><td data-label="Supplier"><a href="https://jainelectroplast.com/services/electroplating" target="_blank" rel="noopener noreferrer">Jain Electroplast (plating service)</a></td><td data-label="Material">ABS + Cu/Ni/Cr stack (~20-50 um total)</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Shell and chrome finish</td><td data-label="Part">SLA resin print, painted porcelain finish</td><td data-label="Supplier"><a href="https://jlc3dp.com/3d-printing/multi-jet-fusion" target="_blank" rel="noopener noreferrer">JLC3DP (quote)</a></td><td data-label="Material">Resin, painted</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Fasteners</td><td data-label="Part">18-8 stainless socket head screws M3 (e.g. 91292A113 M3x10, 91292A111 M3x6)</td><td data-label="Supplier"><a href="https://www.mcmaster.com/product/91292A113/" target="_blank" rel="noopener noreferrer">McMaster-Carr</a></td><td data-label="Material">18-8 stainless steel</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Fasteners</td><td data-label="Part">18-8 stainless socket head screws M1.6 / M2.5 / M4</td><td data-label="Supplier"><a href="https://www.mcmaster.com/product/91292A111/" target="_blank" rel="noopener noreferrer">McMaster-Carr</a></td><td data-label="Material">18-8 stainless steel</td><td data-label="Qty">3</td></tr>
+        <tr><td data-label="Subsystem">Fasteners</td><td data-label="Part">Hardened steel dowel pins Dia 3-12 mm, cut to length</td><td data-label="Supplier"><a href="https://www.mcmaster.com/product/91292A113/" target="_blank" rel="noopener noreferrer">McMaster-Carr</a></td><td data-label="Material">Hardened steel</td><td data-label="Qty">24</td></tr>
+        <tr><td data-label="Subsystem">Head / eyes (optional eyes)</td><td data-label="Part">Waveshare OV2735 2MP USB camera (A)</td><td data-label="Supplier"><a href="https://www.waveshare.com/ov2735-2mp-usb-camera-a.htm" target="_blank" rel="noopener noreferrer">Waveshare</a></td><td data-label="Material">PCB + lens</td><td data-label="Qty">2</td></tr>
+        <tr><td data-label="Subsystem">Head / eyes</td><td data-label="Part">LED / small display behind eye lens</td><td data-label="Supplier">generic (no specific listing verified)</td><td data-label="Material">LED</td><td data-label="Qty">2</td></tr>
+        <tr><td data-label="Subsystem">Head / eyes</td><td data-label="Part">INMP441 I2S MEMS microphone module</td><td data-label="Supplier"><a href="https://www.taydaelectronics.com/inmp441-omnidirectional-microphone-i2s-interface-module.html" target="_blank" rel="noopener noreferrer">Tayda Electronics</a></td><td data-label="Material">PCB</td><td data-label="Qty">2</td></tr>
+        <tr><td data-label="Subsystem">Battery and BMS</td><td data-label="Part">48 V 20 Ah Li-ion 18650 13S6P pack (~960 Wh) with built-in BMS, CAN <span class="open-tag">Pending supplier quote</span></td><td data-label="Supplier"><a href="https://www.krlpower.com/battery/48v-20000mah-lithium-ion-battery-18650/" target="_blank" rel="noopener noreferrer">KRL Power (OEM)</a></td><td data-label="Material">18650 Li-ion cells, aluminium/plastic case</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Battery and BMS</td><td data-label="Part">54.6 V Li-ion charger, 5-10 A</td><td data-label="Supplier">generic (no specific listing verified)</td><td data-label="Material">—</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Power distribution and wiring</td><td data-label="Part">Studica Power Control Panel</td><td data-label="Supplier"><a href="https://www.studica.com/power-control-panel" target="_blank" rel="noopener noreferrer">Studica</a></td><td data-label="Material">Plastic panel, copper bus</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Power distribution and wiring</td><td data-label="Part">36/48 V to 12 V 10 A DC-DC buck</td><td data-label="Supplier"><a href="https://daygreen.com/en-en/products/36v-48v-to-12v-10a-120w-dc-dc-step-down-converter-voltage-regulator-smaller-type" target="_blank" rel="noopener noreferrer">Daygreen</a></td><td data-label="Material">Aluminium case</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Power distribution and wiring</td><td data-label="Part">48 V to 24 V DC-DC converter, high current</td><td data-label="Supplier">generic (no specific listing verified)</td><td data-label="Material">—</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Power distribution and wiring</td><td data-label="Part">DC-DC 5 V converter</td><td data-label="Supplier">generic (no specific listing verified)</td><td data-label="Material">—</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Power distribution and wiring</td><td data-label="Part">Silicone wire 12-16 AWG, XT60/XT90, CAN twisted pair, fuse holders</td><td data-label="Supplier">generic (no specific listing verified)</td><td data-label="Material">Copper, silicone</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Compute</td><td data-label="Part">NVIDIA Jetson Orin Nano Super Developer Kit</td><td data-label="Supplier"><a href="https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html" target="_blank" rel="noopener noreferrer">NVIDIA (SparkFun)</a></td><td data-label="Material">PCB, aluminium heatsink</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Compute</td><td data-label="Part">Waveshare USB-CAN-A</td><td data-label="Supplier"><a href="https://www.waveshare.com/usb-can-a.htm" target="_blank" rel="noopener noreferrer">Waveshare</a></td><td data-label="Material">PCB</td><td data-label="Qty">2</td></tr>
+        <tr><td data-label="Subsystem">IMU / sensors / encoders</td><td data-label="Part">BNO085 9-axis IMU module (GY-BNO085)</td><td data-label="Supplier"><a href="https://shillehtek.com/blogs/shillehtek-product-manuals/bno085-imu-pre-soldered-orientation-sensor-manual" target="_blank" rel="noopener noreferrer">ShillehTek / CEVA</a></td><td data-label="Material">PCB</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">IMU / sensors / encoders</td><td data-label="Part">AS5047P encoder board, 14-bit</td><td data-label="Supplier"><a href="https://www.tindie.com/products/smallrobots/as5047p-encoder-board-for-robots-motor-control/" target="_blank" rel="noopener noreferrer">SmallRobots (Tindie)</a></td><td data-label="Material">PCB</td><td data-label="Qty">6</td></tr>
+        <tr><td data-label="Subsystem">Optional outfit and mic props</td><td data-label="Part">Navy jacket, pencil skirt, cap, gold trim, brass buttons, belt</td><td data-label="Supplier">tailor / costume supplier</td><td data-label="Material">Wool blend, metal buttons</td><td data-label="Qty">1</td></tr>
+        <tr><td data-label="Subsystem">Optional outfit and mic props</td><td data-label="Part">Retro chrome mic and stand</td><td data-label="Supplier">generic (no specific listing verified)</td><td data-label="Material">Chrome-plated metal</td><td data-label="Qty">1</td></tr>
+        </tbody>
+      </table></div>
+
       <h3 class="build-h">Still open — builder’s decisions</h3>
-      <p class="build-p">The sheet fixes geometry and appearance. It does <strong>not</strong> specify the following — no values are invented for them here. Each one is yours to engineer:</p>
+      <p class="build-p">The sheet fixes geometry and appearance. It does <strong>not</strong> specify the following. Where the <a href="#recommendedParts">recommended build parts</a> table above picks a part, that pick is only a suggestion — you can swap it:</p>
       <ul class="open-list">
-        <li><b>Actuator sizing</b><span class="open-tag">NOT IN SHEET</span><br/>No torque, speed or gearing figures. The leg-detail panel gives actuator housing envelopes to fit inside (hip actuator 40 × 110 × 40 mm, knee actuator 40 × 120 × 40 mm); arm servo envelopes in this viewer are design extrapolation. Motor and gearbox choice, and whether the 32 major DOF are all powered, are open.</li>
-        <li><b>Materials</b><span class="open-tag">NOT IN SHEET</span><br/>Finishes are named (navy shell, polished chrome legs and hands, gold-tone trim, porcelain face) but no structural material, wall thickness or fastener grade is specified. Shell, frame and joint materials are open.</li>
-        <li><b>Power</b><span class="open-tag">NOT IN SHEET</span><br/>No battery, voltage, capacity, runtime or charging spec, and no wiring / harness routing. Power architecture is entirely open.</li>
-        <li><b>Mass</b><span class="open-tag">NOT IN SHEET</span><br/>The sheet states no mass. The ~52 kg figure elsewhere in this viewer is a labelled PROPOSAL, not a sheet value — weigh your build from your own material and actuator choices.</li>
-        <li><b>Control &amp; electronics</b><span class="open-tag">NOT IN SHEET</span><br/>No controller, sensors, encoders or software spec. Balance, gait and joint control strategy are open.</li>
-        <li><b>Tolerances &amp; fits</b><span class="open-tag">NOT IN SHEET</span><br/>Dimensions are scaled design values with no tolerance block. Bearing fits, backlash and print / machining tolerances are open.</li>
+        <li><b>Actuator sizing</b><span class="open-tag">NOT IN SHEET</span><br/>No torque, speed or gearing figures. The leg-detail panel gives actuator housing envelopes to fit inside (hip actuator 40 × 110 × 40 mm, knee actuator 40 × 120 × 40 mm); arm servo envelopes in this viewer are design extrapolation. Motor and gearbox choice, and whether the 32 major DOF are all powered, are open. The recommended build picks the actuators listed in the table above; you can swap them.</li>
+        <li><b>Materials</b><span class="open-tag">NOT IN SHEET</span><br/>Finishes are named (navy shell, polished chrome legs and hands, gold-tone trim, porcelain face) but no structural material, wall thickness or fastener grade is specified. Shell, frame and joint materials are open. The recommended build picks the materials listed in the table above; you can swap them.</li>
+        <li><b>Power</b><span class="open-tag">NOT IN SHEET</span><br/>No battery, voltage, capacity, runtime or charging spec, and no wiring / harness routing. Power architecture is entirely open. The recommended build picks the battery pack and power distribution listed in the table above; you can swap them.</li>
+        <li><b>Mass</b><span class="open-tag">NOT IN SHEET</span><br/>The sheet states no mass. The ~52 kg figure elsewhere in this viewer is a labelled PROPOSAL, not a sheet value — weigh your build from your own material and actuator choices. Swapping the recommended parts changes the mass.</li>
+        <li><b>Control &amp; electronics</b><span class="open-tag">NOT IN SHEET</span><br/>No controller, sensors, encoders or software spec. Balance, gait and joint control strategy are open. The recommended build picks the compute, IMU and encoders listed in the table above; you can swap them.</li>
+        <li><b>Tolerances &amp; fits</b><span class="open-tag">NOT IN SHEET</span><br/>Dimensions are scaled design values with no tolerance block. Bearing fits, backlash and print / machining tolerances are open. The recommended build parts do not settle them; the fits are still yours to choose.</li>
       </ul>
     </section>
 
@@ -2147,6 +2201,26 @@ function sourceBadge(p){
   if (p.source === 'extrapolation') return '<span class="extra-badge">DESIGN EXTRAPOLATION</span>';
   return '<span class="prop-badge">PROPOSAL</span>';
 }
+function recommendedPart(p){
+  /* Maps a modeled part to a recommended build part (see Build it > Recommended build parts). */
+  var n = p.name, side = /^(Left|Right) /.test(n);
+  var R = [
+    [/ hip actuator$/, 'CubeMars AK80-6 KV100', 'CubeMars'],
+    [/ hip joint$/, 'THK RB 5013 cross-roller ring', 'THK'],
+    [/ knee actuator$/, 'CubeMars AK80-6 KV100', 'CubeMars'],
+    [/ shoulder servo$/, 'CubeMars AK60-6 V1.1 KV140', 'CubeMars'],
+    [/ (upper arm|forearm|thigh) frame$/, 'CNC-machined 7075-T6 aluminium', 'Xometry'],
+    [/ (calf strut, outer|calf strut, inner)$/, 'CNC 7075-T6 frames, struts, brackets', 'Xometry'],
+    [/ screw \d+$| bolt \d+$/, '18-8 stainless socket head screws', 'McMaster-Carr'],
+    [/ pin$/, 'Hardened steel dowel pins', 'McMaster-Carr']
+  ];
+  for (var i = 0; i < R.length; i++){
+    if (R[i][0].test(n) && (side || i >= 6)) return { part: R[i][1], supplier: R[i][2] };
+  }
+  if (/^(Left|Right) eye$/.test(n)) return { part: 'Waveshare OV2735 2MP USB camera (A)', supplier: 'Waveshare' };
+  if (p.assembly === 'mic') return { part: 'Retro chrome mic and stand', supplier: 'generic' };
+  return null;
+}
 function renderInspector(){
   var optionalCount = PARTS.filter(function(q){ return q.optional; }).length;
   if (!selected){
@@ -2208,6 +2282,7 @@ function renderInspector(){
         '<div class="spec-row"><span class="k">Dimensions</span><span class="v">' + esc(p.dims) + sourceBadge(p) + '</span></div>' +
         (p.joint ? '<div class="spec-row"><span class="k">Joint</span><span class="v">' + esc(p.joint) +
           '<span class="spec-badge">DESIGN SPEC v2</span></span></div>' : '') +
+        (function(){ var r = recommendedPart(p); return r ? '<div class="spec-row"><span class="k">Recommended part</span><span class="v">' + esc(r.part) + ' · ' + esc(r.supplier) + '</span></div>' : ''; })() +
         '<div class="spec-row"><span class="k">Assembly</span><span class="v">' + esc(asmName) +
           ' · ' + PARTS.filter(function(q){ return q.assembly === p.assembly; }).length + ' parts modeled</span></div>' +
         '<div class="spec-row"><span class="k">Source</span><span class="v">' +
@@ -2648,16 +2723,6 @@ renderer.domElement.addEventListener('pointerleave', function(){
 });
 renderer.domElement.addEventListener('pointerdown', function(e){
   downPos = { x:e.clientX, y:e.clientY };
-  if (intro){
-    var ik = clamp((now - intro.start) / intro.dur, 0, 1);
-    var ie = ik * ik * ik * (ik * (ik * 6 - 15) + 10); /* smootherstep */
-    camera.position.lerpVectors(intro.fromPos, intro.toPos, ie);
-    controls.target.lerpVectors(intro.fromTarget, intro.toTarget, ie);
-    key.intensity = 1.35 + 1.65 * ie;
-    glow.intensity = 2 + 5 * ie;
-    if (now - intro.start > 2350) beginIntroLeave();
-    if (ik >= 1) finishIntro(false);
-  }
   if (camTween){ camTween = null; controls.enabled = true; }
 });
 renderer.domElement.addEventListener('pointerup', function(e){
@@ -2749,10 +2814,14 @@ function startIntro(){
   clearIntroTimers();
   introTimers.push(setTimeout(beginIntroLeave, 2350));
   introTimers.push(setTimeout(function(){ finishIntro(true); }, 3650));
+  /* Watchdog: if the intro is still running well past its length, end it. */
+  introTimers.push(setTimeout(function(){ if (intro) finishIntro(true); }, 6000));
   requestRender();
 }
 if (introOverlay){
   introOverlay.addEventListener('pointerdown', function(){ finishIntro(true); });
+  var skipBtn = document.getElementById('introSkip');
+  if (skipBtn) skipBtn.addEventListener('click', function(e){ e.stopPropagation(); finishIntro(true); });
 }
 window.addEventListener('keydown', function(e){
   if (e.key === 'Escape' && intro) finishIntro(true);
@@ -2801,6 +2870,24 @@ function animate(){
     controls.target.lerpVectors(camTween.fromTarget, camTween.toTarget, e);
     camera.position.lerpVectors(camTween.fromPos, camTween.toPos, e);
     if (ck >= 1){ camTween = null; controls.enabled = true; }
+  }
+
+  /* Intro dolly: runs every frame (this block used to sit in the canvas
+     pointerdown handler, where `now` is not defined, so it threw a
+     ReferenceError and the camera never pulled back). */
+  if (intro){
+    try {
+      var ik = clamp((now - intro.start) / intro.dur, 0, 1);
+      var ie = ik * ik * ik * (ik * (ik * 6 - 15) + 10); /* smootherstep */
+      camera.position.lerpVectors(intro.fromPos, intro.toPos, ie);
+      controls.target.lerpVectors(intro.fromTarget, intro.toTarget, ie);
+      key.intensity = 1.35 + 1.65 * ie;
+      glow.intensity = 2 + 5 * ie;
+      if (now - intro.start > 2350) beginIntroLeave();
+      if (ik >= 1) finishIntro(false);
+    } catch (e) {
+      finishIntro(true);
+    }
   }
 
   var animating = play.active || !!explodeTween || !!camTween || !!intro;
