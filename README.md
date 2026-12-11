@@ -15,6 +15,12 @@ From the SI-01 design spec sheet v2 (CAD reference sheet, turnaround render as b
 
 Joint pivots (xyz mm, left side, mirror x for right): neck (0,0,1423), shoulder (187,0,1392), elbow (282,0,1138), wrist (318,0,885), waist (0,0,1094), hip (78,0,745), knee (78,0,520), ankle (78,0,143).
 
+## Recreate it in robotics
+
+This repo is a real build resource, not just a viewer. Open `index.html` and use the **Build it** section: the full joints table (pivot, type, DOF, ranges), the explode order as an assembly order (build in reverse of the explode), and per-part dimensions wherever the sheet gives them.
+
+What the sheet does NOT give — actuator sizing, materials, power, mass — is listed in the viewer as open decisions for the builder. Nothing there is invented: if a value isn't on the sheet, it stays labelled PROPOSAL or open until it's sourced.
+
 Mass, halo and a few small trim pieces are still estimates and are labelled PROPOSAL in the viewer until sourced.
 
 ## Credits
