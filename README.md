@@ -17,6 +17,6 @@ Joint pivots (xyz mm, left side, mirror x for right): neck (0,0,1423), shoulder 
 
 Mass, halo and a few small trim pieces are still estimates and are labelled PROPOSAL in the viewer until sourced.
 
-## Live viewer
+## Credits
 
-The viewer is also live as a Muse space — this repo is the public copy.
+SI-01 — also known as AgenC, the Super Intelligent Beauty — is a character by [tetsuo](https://x.com/tetsuoai) ([@tetsuoai on X](https://x.com/tetsuoai)). AgenC: [@a_g_e_n_c on X](https://x.com/a_g_e_n_c), [tetsuo.ai](https://tetsuo.ai). Fan-made teardown viewer; no partnership or endorsement claimed.

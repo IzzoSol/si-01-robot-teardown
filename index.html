@@ -35,7 +35,8 @@
 
   /* ---------- cinematic intro ---------- */
   #intro{position:fixed;inset:0;z-index:60}
-  #intro.done{pointer-events:none;visibility:hidden}
+  #intro.leaving{pointer-events:none}
+  #intro.done{display:none}
   .intro-veil{
     position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(ellipse 72% 56% at 50% 40%,transparent 38%,rgba(1,3,8,.62) 100%);
@@ -225,7 +226,7 @@
   .stage-hud .prop{color:var(--gold-dim);font-size:9px;letter-spacing:.12em}
   .stage-hint{
     position:absolute;right:22px;bottom:16px;z-index:3;pointer-events:none;text-align:right;
-    font-size:11px;letter-spacing:.05em;color:var(--faint);line-height:1.7;
+    font-size:11px;letter-spacing:.05em;color:var(--muted);line-height:1.7;
     text-shadow:0 1px 8px rgba(0,0,0,.8);
   }
   #tooltip{
@@ -377,6 +378,8 @@
   .slider-ticks span:last-child{transform:translateX(-100%)}
   #counterBar{font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.5;white-space:nowrap}
   #counterBar b{color:var(--gold);font-weight:600}
+
+  @media (max-width:1560px){ #counterBar{display:none} }
 
   /* ---------- narrow / mobile ---------- */
   @media (max-width:920px){
@@ -619,10 +622,12 @@ controls.minDistance = 0.55;
 controls.maxDistance = 10;
 controls.maxPolarAngle = 1.54;
 
-try {
-  var pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
-} catch(e){ /* metals still lit by the light rig below */ }
+if (!SOFTWARE_GL){
+  try {
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  } catch(e){ /* metals still lit by the light rig below */ }
+}
 
 /* lights */
 scene.add(new THREE.HemisphereLight(0xd6e2fb, 0x241a0c, 0.5));
@@ -2467,10 +2472,11 @@ function finishIntro(snap){
   key.intensity = 3.0;
   glow.intensity = 7;
   beginIntroLeave();
-  introOverlay.classList.add('done');
   controls.enabled = true;
   intro = null;
   clearIntroTimers();
+  /* Remove the overlay once the bars have retracted. */
+  introTimers.push(setTimeout(function(){ introOverlay.classList.add('done'); }, 550));
   if (window.__introFallback) clearTimeout(window.__introFallback);
   requestRender();
 }
@@ -2483,6 +2489,7 @@ function startIntro(){
   }
   camTween = null;
   explodeTween = null;
+  clearIntroTimers();
   intro = {
     start: performance.now(), dur: 3200, leaving: false,
     fromPos: V(0.62, 1.6, 1.08), toPos: homePosition(),
@@ -2586,8 +2593,11 @@ startIntro();
 animate();
 } /* end init */
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-else init();
+/* Defer the heavy scene build past DOMContentLoaded so navigation and
+   first paint (the intro letterbox) never wait on WebGL setup. */
+function scheduleInit(){ setTimeout(init, 30); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleInit);
+else scheduleInit();
 })();
 </script>
 </body>
