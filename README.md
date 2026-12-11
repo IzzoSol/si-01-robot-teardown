@@ -1,8 +1,6 @@
-# SI-01 Robot Teardown
+# Super Intelligence Beauty — SI-01 Robot Teardown
 
-Interactive 3D exploded-view teardown viewer for SI-01's robot form — in the style of the Asimov-1 teardown (explode slider, click-a-part inspection, part list, dimensions), but with SI-01's own design only.
-
-Open `index.html` in a browser. Built with Three.js.
+Interactive 3D exploded-view teardown viewer for Super Intelligence Beauty (SI-01 / AgenC) — a real robotics build resource. Open `index.html` in a browser. Built with Three.js.
 
 ## Spec — design values, not physical measurements
 
